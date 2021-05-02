@@ -22,17 +22,17 @@ Usage:
     )
     AS
     BEGIN
-    select usr.ID, usr.Name, usr.LastName, gnd.Name as GenderName
-    from Users usr with(nolock)
-    inner join Genders gnd with(nolock) on gnd.ID= usr.GenderID
-    where usr.Name= @Name
+     select usr.ID, usr.Name, usr.LastName, gnd.Name as GenderName
+     from Users usr with(nolock)
+     inner join Genders gnd with(nolock) on gnd.ID= usr.GenderID
+     where usr.Name= @Name
     END
 
     Create proc UserInfos_All
     AS
     BEGIN
-    select usr.ID, usr.Name,usr.LastName, gnd.Name as GenderName
-    from Users usr with(nolock)
-    inner join Genders gnd with(nolock) on gnd.ID=usr.GenderID
+     select usr.ID, usr.Name,usr.LastName, gnd.Name as GenderName
+     from Users usr with(nolock)
+     inner join Genders gnd with(nolock) on gnd.ID=usr.GenderID
     END
  
