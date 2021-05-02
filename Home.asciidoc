@@ -1,0 +1,38 @@
+Usage:
+
+            List<UserInfoSpModel> userInfos = dbDAL.GetSpList<UserInfoSpModel>(null);
+            //Or
+            List<UserInfoSpModel> userInfos1 = dbDAL.GetSpList<UserInfoSpModel>("UserInfos_All",null);
+            //Or
+            List <UserInfoSpModel> userInfos2 = dbDAL.GetSpListWithCaching<UserInfoSpModel>(60,"UserInfos_GetByID", new SqlParameter("@Name", "Serdar"));
+            //Or
+            List<UserInfoSpModel> userInfos3 = dbDAL.GetSpList<UserInfoSpModel>("UserInfos_GetByID", new SqlParameter("@Name", "Serdar"));
+
+    [SpSource("UserInfos_All")] //optional
+    public class UserInfoSpModel {
+        public long ID { get; set; }
+        public string Name { get; set; }
+        public string LastName { get; set; }
+        public string Gender { get; set; }
+    }
+
+    Create proc UserInfos_GetByID
+    (
+    @Name nvarchar(50)
+    )
+    AS
+    BEGIN
+    select usr.ID, usr.Name, usr.LastName, gnd.Name as GenderName
+    from Users usr with(nolock)
+    inner join Genders gnd with(nolock) on gnd.ID= usr.GenderID
+    where usr.Name= @Name
+    END
+
+    Create proc UserInfos_All
+    AS
+    BEGIN
+    select usr.ID, usr.Name,usr.LastName, gnd.Name as GenderName
+    from Users usr with(nolock)
+    inner join Genders gnd with(nolock) on gnd.ID=usr.GenderID
+    END
+ 
