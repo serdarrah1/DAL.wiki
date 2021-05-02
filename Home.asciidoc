@@ -1,4 +1,17 @@
 Usage:
+----
+   <connectionStrings>
+
+----
+----
+    <add name="Cnn" connectionString="Data Source=.; Initial Catalog=TestDAL; Integrated Security=SSPI" />
+
+----
+----
+  </connectionStrings>
+----
+
+
 
             List<UserInfoSpModel> userInfos = dbDAL.GetSpList<UserInfoSpModel>(null);
             //Or
